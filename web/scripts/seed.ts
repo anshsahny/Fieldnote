@@ -145,9 +145,10 @@ async function seedJobs(techUid: string) {
 // Only touches the seeded demo jobs and the demo org. Ledger rows are kept (they're the history).
 async function resetDemoActivity(techUid: string) {
   for (const { id } of JOBS(techUid)) {
-    // A triage attached on an earlier day would contradict today's run on camera.
+    // A triage attached on an earlier day would contradict today's run on camera. --keep-triage keeps
+    // one attached today (e.g. a reshoot of the iPhone part after the console part was filmed).
     const job = db.doc(`orgs/${DEMO_ORG_ID}/jobs/${id}`);
-    if ((await job.get()).get('triage') !== undefined) {
+    if (!args.includes('--keep-triage') && (await job.get()).get('triage') !== undefined) {
       log(`clear ${job.path}.triage`);
       if (!dryRun) await job.update({ triage: FieldValue.delete() });
     }
