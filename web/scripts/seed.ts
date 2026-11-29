@@ -145,6 +145,12 @@ async function seedJobs(techUid: string) {
 // Only touches the seeded demo jobs and the demo org. Ledger rows are kept (they're the history).
 async function resetDemoActivity(techUid: string) {
   for (const { id } of JOBS(techUid)) {
+    // A triage attached on an earlier day would contradict today's run on camera.
+    const job = db.doc(`orgs/${DEMO_ORG_ID}/jobs/${id}`);
+    if ((await job.get()).get('triage') !== undefined) {
+      log(`clear ${job.path}.triage`);
+      if (!dryRun) await job.update({ triage: FieldValue.delete() });
+    }
     const sessions = await db.collection(`orgs/${DEMO_ORG_ID}/jobs/${id}/sessions`).listDocuments();
     for (const ref of sessions) {
       log(`delete ${ref.path}`);
