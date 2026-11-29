@@ -120,17 +120,20 @@ func save(_ rep: NSBitmapImageRep, _ name: String) throws {
 
 let cabinet = NSColor(calibratedRed: 0.19, green: 0.20, blue: 0.21, alpha: 1)
 let red = NSColor(calibratedRed: 1, green: 0.18, blue: 0.12, alpha: 1)
-// Unlit segments almost black: a faint red "8" behind every digit made Gemini Nano read EE2 as 888.
-let offSeg = NSColor(calibratedRed: 0.075, green: 0.04, blue: 0.04, alpha: 1)
+// Unlit segments are drawn in the display window's own color, so only lit segments show. A faint
+// red "8" behind every digit made Gemini Nano read EE2 as 888, and EE0 as 680.
+let offSeg = NSColor(white: 0.04, alpha: 1)
 
 // 1. Goodman, EE0 on the board display (ignition lockout: the R. Okafor demo job)
 try save(render(width: 1280, height: 960) { r in
     fill(r, cabinet)
     let b = CGRect(x: 80, y: 150, width: 560, height: 600)
     board(b)
-    fill(CGRect(x: 270, y: 230, width: 330, height: 190), NSColor(white: 0.04, alpha: 1), radius: 10)
-    sevenSegment("EE0", at: CGPoint(x: 300, y: 260), height: 130, on: red, off: offSeg)
-    text("STATUS", at: CGPoint(x: 380, y: 440), size: 24, weight: .bold, color: .white)
+    // Larger display than the other samples: the browser downscales photos before the model sees them,
+    // and small seven-segment digits were the hardest part for Gemini Nano.
+    fill(CGRect(x: 236, y: 200, width: 390, height: 240), NSColor(white: 0.04, alpha: 1), radius: 12)
+    sevenSegment("EE0", at: CGPoint(x: 272, y: 240), height: 160, on: red, off: offSeg)
+    text("STATUS", at: CGPoint(x: 392, y: 458), size: 24, weight: .bold, color: .white)
     sticker(CGRect(x: 730, y: 160, width: 470, height: 300), lines: [
         ("GOODMAN", 46, .black, false), ("GAS FURNACE · 96% AFUE", 24, .semibold, false),
         ("MODEL GMVC960803BN", 28, .semibold, true), ("SERIAL 1609123456", 26, .regular, true),

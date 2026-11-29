@@ -61,15 +61,17 @@ export function normalizeCode(input: string): string {
     .replace(/[^A-Z0-9]/g, '');
 }
 
-const LOOKALIKES: Record<string, string> = { '6': 'B', B: '6', '0': 'O', O: '0', '5': 'S', S: '5', '1': 'I', I: '1' };
+/**
+ * Characters that look alike in a photo, especially on seven-segment displays, where unlit segments
+ * can show faintly: an E reads as 6 or 8 ("EE0" came back as "680"), 0 as O or D, 5 as S, 1 as I or 7.
+ */
+const CONFUSABLE = ['E68B', '0OD', '5S', '1I7', '2Z'];
 
-function glyphVariants(key: string): Set<string> {
-  const out = new Set<string>();
-  [...key].forEach((c, i) => {
-    const swap = LOOKALIKES[c];
-    if (swap) out.add(key.slice(0, i) + swap + key.slice(i + 1));
-  });
-  return out;
+const confusable = (a: string, b: string) => a === b || CONFUSABLE.some((g) => g.includes(a) && g.includes(b));
+
+/** Same length, and every character is the same or a look-alike. */
+export function looksAlike(read: string, code: string): boolean {
+  return read.length === code.length && [...read].every((c, i) => confusable(c, code[i]!));
 }
 
 export function editDistance(a: string, b: string): number {
@@ -99,10 +101,10 @@ export function lookupCode(input: string, pack: FixPack): CodeLookup {
     const byDigits = digits && pack.faultCodes.find((fc) => fc.code === digits);
     if (byDigits) return { kind: 'exact', fault: byDigits };
   }
-  const variants = glyphVariants(key);
+  // Never an exact match: the dispatcher is asked to confirm the display.
   const close = pack.faultCodes.filter((fc) => {
     const code = normalizeCode(fc.code);
-    return variants.has(code) || editDistance(code, key) === 1;
+    return looksAlike(key, code) || editDistance(code, key) === 1;
   });
   return close.length ? { kind: 'close', faults: close } : { kind: 'none' };
 }

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validateFixPackJson } from '../fixpack/validate';
 import type { FixPack } from '../fixpack/schema';
-import { findPack, lookupCode, matchTriage, normalizeCode, packParts, parseTriage, type TriageReading } from './match';
+import { findPack, looksAlike, lookupCode, matchTriage, normalizeCode, packParts, parseTriage, type TriageReading } from './match';
 
 const root = join(process.cwd(), '..');
 const load = (id: string): FixPack => {
@@ -45,6 +45,12 @@ describe('code lookup (same rules as the iPhone)', () => {
   it('finds exact codes, display look-alikes, and LED flash counts', () => {
     expect(lookupCode('EE2', goodman)).toMatchObject({ kind: 'exact', fault: { code: 'EE2' } });
     expect(lookupCode('EEO', goodman)).toMatchObject({ kind: 'close' }); // O vs 0 on a 7-segment display
+    // Gemini Nano read a seven-segment "EE0" as "680": every character is a look-alike, so it's offered
+    // as the closest code for the dispatcher to confirm, never as an exact match.
+    expect(lookupCode('680', goodman)).toEqual({ kind: 'close', faults: [goodman.faultCodes.find((f) => f.code === 'EE0')] });
+    expect(looksAlike('680', 'EE0')).toBe(true);
+    expect(looksAlike('680', 'EE1')).toBe(false);
+    expect(looksAlike('68', 'EE0')).toBe(false);
     expect(lookupCode('1 flash then 3 flashes', carrier)).toMatchObject({ kind: 'exact', fault: { code: '13' } });
     expect(lookupCode('45', rheem)).toMatchObject({ kind: 'exact', fault: { code: '45' } });
     expect(lookupCode('99', rheem).kind).toBe('none');

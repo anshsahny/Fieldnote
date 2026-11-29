@@ -12,7 +12,7 @@ export const SAMPLES: TriageSample[] = [
   {
     id: 'goodman-ee0',
     label: 'Goodman display',
-    src: '/samples/goodman-ee0.jpg?v=3',
+    src: '/samples/goodman-ee0.jpg?v=4',
     message: 'No heat since this morning. It clicks like it wants to start, then gives up. The little screen on the furnace shows a code.',
     jobId: 'job-1001',
   },
@@ -26,7 +26,7 @@ export const SAMPLES: TriageSample[] = [
   {
     id: 'rheem-45',
     label: 'Rheem display',
-    src: '/samples/rheem-45.jpg?v=2',
+    src: '/samples/rheem-45.jpg?v=3',
     message: 'Heat comes on then shuts off after a minute. The display shows a number.',
     jobId: 'job-1003',
   },
