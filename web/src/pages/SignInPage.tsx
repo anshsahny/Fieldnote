@@ -39,14 +39,14 @@ export function SignInPage() {
   return (
     <div className="auth-layout">
       <section className="auth-hero" aria-labelledby="hero-title">
-        <div className="brand" style={{ padding: 0 }}>
-          <BrandMark size={34} />
+        <div className="brand auth-brand">
+          <BrandMark size={56} />
           <span>
             <span className="brand-name">Fieldnote</span>
             <span className="brand-sub">Dispatch console</span>
           </span>
         </div>
-        <div className="stack-sm" style={{ marginTop: 'auto' }}>
+        <div className="stack-sm">
           <h1 id="hero-title" className="auth-title">
             Diagnosis that works in the basement.
           </h1>

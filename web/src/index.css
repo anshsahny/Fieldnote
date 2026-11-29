@@ -479,8 +479,9 @@ main:focus {
 .auth-hero {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 40px clamp(24px, 5vw, 64px);
+  justify-content: center;
+  gap: 36px;
+  padding: 56px clamp(24px, 6vw, 96px);
   background:
     radial-gradient(1200px 500px at -10% 110%, var(--brand-soft), transparent 60%),
     radial-gradient(800px 400px at 110% -10%, var(--cloud-soft), transparent 60%),
@@ -488,8 +489,28 @@ main:focus {
   border-right: 1px solid var(--border);
 }
 
+/* Logo and name lead the hero; everything is one centered group, level with the sign-in card. */
+.auth-brand {
+  padding: 0;
+  gap: 16px;
+}
+
+.auth-brand .brand-name {
+  font-size: 1.875rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-brand .brand-sub {
+  font-size: var(--t-base);
+  margin-top: 4px;
+}
+
+.auth-hero .lede {
+  max-width: 58ch;
+}
+
 .auth-title {
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-size: clamp(2.25rem, 3.8vw, 3.25rem);
   letter-spacing: -0.03em;
   line-height: 1.08;
   max-width: 14ch;
