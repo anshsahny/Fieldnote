@@ -1058,6 +1058,48 @@ input[type='file'] {
   padding: 6px;
 }
 
+/* A select is as wide as its longest option, and a grid column won't shrink below a child's
+   min-content width, so let every field shrink to its column (long options end in an ellipsis). */
+.form label,
+.field {
+  min-width: 0;
+}
+
+.form label > :is(input, select, textarea),
+.field > :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+}
+
+select {
+  text-overflow: ellipsis;
+}
+
+/* The PDF picker matches the other fields; its button looks like a secondary button. */
+.form input[type='file'] {
+  min-height: 40px;
+  padding: 3px 12px 3px 4px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.form input[type='file']::file-selector-button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 30px;
+  margin-right: 12px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.form input[type='file']:hover:not(:disabled)::file-selector-button {
+  background: var(--surface-3);
+}
+
 .grid2 {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
