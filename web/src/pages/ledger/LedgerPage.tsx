@@ -59,7 +59,7 @@ export function LedgerPage() {
               ]}
             />
             <span className="spacer" />
-            {ledger.loading && <span className="spinner subtle" aria-label="Loading" />}
+            {ledger.loading && <span className="spinner subtle" role="status" aria-label="Loading" />}
           </div>
 
           {ledger.error && <Callout tone="danger">{ledger.error}</Callout>}

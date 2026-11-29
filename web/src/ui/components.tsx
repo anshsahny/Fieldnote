@@ -218,7 +218,8 @@ export function EmptyState({ icon: Icon, title, children }: { icon: LucideIcon; 
 
 export function SkeletonRows({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="stack-sm" aria-busy="true" aria-label="Loading">
+    // role="status" makes the label valid (aria-label isn't allowed on a plain div) and announces it.
+    <div className="stack-sm" role="status" aria-busy="true" aria-label="Loading">
       {Array.from({ length: rows }, (_, i) => (
         <span key={i} className="skeleton" style={{ height: 18, width: `${92 - i * 9}%` }} />
       ))}
