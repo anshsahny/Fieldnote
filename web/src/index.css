@@ -1098,6 +1098,21 @@ input[type='file'] {
   color: var(--text);
 }
 
+/* Full-width variant (the sidebar's theme switcher): equal columns that fill the bar. */
+.segmented.fill {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.segmented.fill button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 6px;
+}
+
 .segmented button[aria-pressed='true'] {
   background: var(--surface);
   color: var(--text);
@@ -1606,6 +1621,28 @@ a.list-item:hover {
 .share-bar > span {
   display: block;
   height: 100%;
+}
+
+.feature-shares {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.feature-shares-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.feature-shares-head .subtle {
+  font-weight: 500;
 }
 
 .legend {

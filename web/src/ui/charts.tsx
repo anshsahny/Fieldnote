@@ -337,31 +337,36 @@ export function FeatureBars({ data, title = 'AI calls by feature' }: { data: Fea
   );
 }
 
-/* ---------- thin share bar (one whole, two parts) ---------- */
+/* ---------- one share bar per feature (where each feature actually ran) ---------- */
 
-export function ShareBar({ onDevice, cloud }: { onDevice: number; cloud: number }) {
-  const total = onDevice + cloud;
-  const pOn = total ? (onDevice / total) * 100 : 0;
+export function FeatureShares({ data }: { data: FeatureRow[] }) {
   return (
     <div className="stack-sm">
-      <div
-        className="share-bar"
-        role="img"
-        aria-label={`On-device ${onDevice} of ${total} AI calls (${percent(onDevice, total)}); cloud ${cloud}.`}
-      >
-        {onDevice > 0 && <span style={{ width: `${pOn}%`, background: SERIES[0].color }} />}
-        {cloud > 0 && <span style={{ flex: 1, background: SERIES[1].color }} />}
-      </div>
-      <div className="legend">
-        <span>
-          <span className="swatch" style={{ background: SERIES[0].color }} />
-          On-device <strong className="num">{onDevice}</strong>
-        </span>
-        <span>
-          <span className="swatch" style={{ background: SERIES[1].color }} />
-          Cloud <strong className="num">{cloud}</strong>
-        </span>
-      </div>
+      <ul className="feature-shares">
+        {data.map((d) => {
+          const total = d.onDevice + d.cloud;
+          const pOn = total ? (d.onDevice / total) * 100 : 0;
+          return (
+            <li key={d.feature}>
+              <div className="feature-shares-head">
+                <span>{featureLabel(d.feature)}</span>
+                <span className="num subtle">
+                  {d.onDevice} on-device · {d.cloud} cloud
+                </span>
+              </div>
+              <div
+                className="share-bar"
+                role="img"
+                aria-label={`${featureLabel(d.feature)}: ${d.onDevice} on-device, ${d.cloud} cloud (${percent(d.onDevice, total)} on-device).`}
+              >
+                {d.onDevice > 0 && <span style={{ width: `${pOn}%`, background: SERIES[0].color }} />}
+                {d.cloud > 0 && <span style={{ flex: 1, background: SERIES[1].color }} />}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <Legend />
     </div>
   );
 }

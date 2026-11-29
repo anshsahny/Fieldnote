@@ -13,8 +13,12 @@ export interface InferenceEvent {
   mode?: Route;
 }
 
-/** Hybrid Ledger row: metadata only (never prompt or response content). Never throws. */
+/**
+ * Hybrid Ledger row: metadata only (never prompt or response content). Never throws.
+ * Automated browsers (Playwright smoke tests, CI) don't write rows, so the ledger shows real use.
+ */
 export async function logInferenceEvent(orgId: string, e: InferenceEvent): Promise<void> {
+  if (typeof navigator !== 'undefined' && navigator.webdriver) return;
   try {
     await addDoc(collection(getDb(), 'orgs', orgId, 'inferenceEvents'), {
       feature: e.feature,

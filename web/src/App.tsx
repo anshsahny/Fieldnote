@@ -92,14 +92,14 @@ function RequireSignIn({ children }: { children: ReactNode }) {
 
 function ThemeToggle() {
   const [choice, setChoice] = useState<ThemeChoice>(readTheme);
-  const options: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
-    { value: 'system', label: 'System theme', icon: Monitor },
-    { value: 'light', label: 'Light theme', icon: Sun },
-    { value: 'dark', label: 'Dark theme', icon: Moon },
+  const options: { value: ThemeChoice; label: string; short: string; icon: LucideIcon }[] = [
+    { value: 'system', label: 'System theme', short: 'Auto', icon: Monitor },
+    { value: 'light', label: 'Light theme', short: 'Light', icon: Sun },
+    { value: 'dark', label: 'Dark theme', short: 'Dark', icon: Moon },
   ];
   return (
-    <div className="segmented" role="group" aria-label="Theme">
-      {options.map(({ value, label, icon: Icon }) => (
+    <div className="segmented fill" role="group" aria-label="Theme">
+      {options.map(({ value, label, short, icon: Icon }) => (
         <button
           key={value}
           type="button"
@@ -112,6 +112,7 @@ function ThemeToggle() {
           }}
         >
           <Icon size={15} aria-hidden="true" />
+          {short}
         </button>
       ))}
     </div>

@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ClipboardList, FileText, PiggyBank, ScanSearch, Smartphone, Sparkles } from 'lucide-react';
+import { ArrowRight, ClipboardList, FileText, Lock, ScanSearch, Smartphone, Sparkles } from 'lucide-react';
 import { useAIConfig } from '../ai/useAIConfig';
 import { useProfile } from '../auth/AuthProvider';
 import { useJobs, useLedger, useReports } from '../data/hooks';
 import { toDate } from '../data/types';
 import { summarize } from '../ledger/aggregate';
-import { ShareBar } from '../ui/charts';
+import { FeatureShares } from '../ui/charts';
 import { Callout, Card, CodeChip, EmptyState, PageHeader, SkeletonRows, Stat, SourceBadge } from '../ui/components';
 import { dollars, percent, relativeTime, seconds, whenLabel } from '../ui/format';
 import { equipmentLabel, isOnTodaysBoard, PriorityBadge, ReportBadge, reportFor, StatusBadge } from './jobs/jobUi';
@@ -26,6 +26,14 @@ export function DashboardPage() {
   // headline is how many technician notes were understood on the phone; the ledger has every call.
   const diagnosis = summary.byFeature.find((f) => f.feature === 'diagnosis');
   const diagnosisTotal = diagnosis ? diagnosis.onDevice + diagnosis.cloud : 0;
+  // Product features only (the /status connectivity check isn't one), in the order of the story.
+  const features = useMemo(() => {
+    const order = ['diagnosis', 'triage', 'nameplate', 'report', 'compile'];
+    return summary.byFeature
+      .filter((f) => order.includes(f.feature) && f.onDevice + f.cloud > 0)
+      .sort((a, b) => order.indexOf(a.feature) - order.indexOf(b.feature));
+  }, [summary.byFeature]);
+  const keptOnDevice = features.reduce((n, f) => n + f.onDevice, 0);
   const urgent = board.filter((j) => j.priority === 'urgent' && j.status !== 'done').length;
   const inProgress = jobs.data.filter((j) => j.status === 'in_progress').length;
   const drafts = reports.data.filter((r) => r.status === 'draft').length;
@@ -83,12 +91,16 @@ export function DashboardPage() {
           }
         />
         <Stat
-          label="Cost avoided (7 days)"
-          icon={PiggyBank}
+          label="Kept on-device (7 days)"
+          icon={Lock}
           tone="ondevice"
           loading={ledger.loading}
-          value={dollars(summary.costAvoided)}
-          hint={<Link to="/about#cost">How this is estimated</Link>}
+          value={keptOnDevice}
+          hint={
+            <>
+              AI calls that never left the device · ≈ {dollars(summary.costAvoided)} saved (<Link to="/about#cost">how</Link>)
+            </>
+          }
         />
       </div>
 
@@ -161,10 +173,10 @@ export function DashboardPage() {
           >
             {ledger.loading ? (
               <SkeletonRows rows={2} />
-            ) : summary.aiCalls === 0 ? (
+            ) : features.length === 0 ? (
               <p className="muted">No AI calls yet this week.</p>
             ) : (
-              <ShareBar onDevice={summary.onDevice} cloud={summary.cloud} />
+              <FeatureShares data={features} />
             )}
           </Card>
 
