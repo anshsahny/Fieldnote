@@ -48,14 +48,14 @@ Chrome. **CAM** = camera footage. Overlays go on top of the clip for that line.
 | 16 | "Fix packs come from the office. Gemini in the cloud reads the manufacturer's PDF and turns each fault code into a decision tree, validated in code and reviewed by a person." | MAC-2 (compile: read the index → tick EE0 → compile → the review tree) | `o8-compile` |
 | 17 | "The dispatcher sees every step from the basement, and the ledger shows where each AI call ran." | MAC-3 (the R. Okafor job timeline with On-device badges), then MAC-4 (Hybrid ledger) | `o9-ledger` on the ledger |
 
-### Part 5 · How and proof (2:10–2:45)
+### Part 5 · How and proof (2:39–2:58, trimmed to fit under 3:00)
 | # | Say | Show | Overlay |
 |---|---|---|---|
-| 18 | "Every route lives in Remote Config, so it changes without an app release. And it's one Firebase AI Logic API on iPhone and in Chrome." | IMG `04-routing` (first sentence), then IMG `06-code` | – |
-| 19 | "With no AI at all, the plain fix pack still works. The tech is never stuck." | IMG `05-tiers` | – |
-| 20 | "And it's measured: on 24 scenarios, on-device and cloud both accepted zero wrong answers, and every safety stop came from code." | IMG `07-results` | – |
-| 21 | *(no voice, music only, 2–3 s)* | IMG `08-firebase` | – |
-| 22 | "Fieldnote. The cloud teaches. The device does." | IMG `09-end` (hold 3–4 s) | – |
+| 18 | "Every route lives in Remote Config, and it's one Firebase AI Logic API, on iPhone and in Chrome." | IMG `04-routing` (to "Remote Config", ~2.5 s), then IMG `06-code` (~4 s) | – |
+| 19 | *(cut for time; `05-tiers` stays in the README and write-up)* | – | – |
+| 20 | "Measured on 24 scenarios: zero wrong answers on any route, and every safety stop came from code." | IMG `07-results` (~6 s) | – |
+| 21 | *(no voice, 2 s)* | IMG `08-firebase` | – |
+| 22 | "Fieldnote. The cloud teaches. The device does." | IMG `09-end` (~4 s, hold 1 s after the line) | – |
 
 About 390 words of voice-over (≈ 2:35 at a calm pace) plus a few silent beats. **If the cut runs over
 2:55:** drop line 21, shorten line 16 to the index table plus one compiled code, then speed up typing in
