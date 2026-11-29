@@ -22,4 +22,17 @@ for (const section of await page.locator('section[data-out]').all()) {
   await section.screenshot({ path: join(out, `${name}.png`), omitBackground: overlay });
   console.log(`${name}.png`);
 }
+
+// Picture-in-picture versions of the overlays: just the label, opaque, square corners, no shadow.
+// iMovie on iPad places a photo overlay as a rectangle and may not keep PNG transparency.
+const pip = join(out, 'pip');
+mkdirSync(pip, { recursive: true });
+await page.addStyleTag({
+  content: '.lt, .corner { border-radius: 0 !important; box-shadow: none !important; background: #0c1311 !important; }',
+});
+for (const section of await page.locator('section.overlay[data-out]').all()) {
+  const name = await section.getAttribute('data-out');
+  await section.locator('.lt, .corner').first().screenshot({ path: join(pip, `${name}.png`) });
+  console.log(`pip/${name}.png`);
+}
 await browser.close();
