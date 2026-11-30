@@ -134,16 +134,42 @@ ask Claude to reset the demo day and redo the iPhone take.
 ## YouTube
 
 - **Title:** Fieldnote: HVAC diagnosis with zero bars (Firebase AI Logic hybrid, iOS + Web)
-- **Visibility:** Public. Language: English. Upload the `.srt`.
+- **Visibility:** Public, embedding allowed (Devpost embeds it). Not made for kids. Category: Science &
+  Technology. Language: English.
+- **Thumbnail:** `video/youtube-thumbnail.jpg` (1280×720, the title card).
+- **Captions:** Subtitles → English → Auto-sync → paste `video/youtube-transcript.txt` (fix any line you
+  said differently first).
 - **Description:**
   > Fieldnote is an offline-first diagnostic copilot for HVAC technicians, built for #BuildHybridAI with
-  > Firebase AI Logic hybrid inference. On the iPhone, Apple's on-device Foundation Model understands the
-  > technician's notes with no signal; in Chrome, Gemini Nano reads customers' photos in the browser; in
-  > the cloud, Gemini compiles manuals into fix packs and writes customer reports.
-  > Try it: https://fieldnote-c28dc.web.app · Code: https://github.com/anshsahny/Fieldnote
-  > The furnace display in the video is a prop; the fault was simulated for the demo.
-  > 0:00 No signal · 0:30 Photo triage in Chrome · 0:45 Diagnosis on the iPhone · 1:50 Compiling a manual
-  > and the ledger · 2:10 How it works and results
+  > Firebase AI Logic hybrid inference.
+  >
+  > • iPhone: Apple's on-device Foundation Model understands the technician's typed notes with zero
+  > signal, through Firebase AI Logic hybrid inference, with Gemini in the cloud as the fallback.
+  > • Chrome: Gemini Nano reads a customer's photo of the furnace display in the browser, so the photo
+  > never leaves the laptop.
+  > • Cloud: Gemini compiles manufacturer manuals into validated fix packs and rewrites the customer
+  > report once the phone is back online.
+  > • Gas, CO and electrical safety stops are enforced in code before any model runs.
+  >
+  > Measured on 24 scenarios (64 technician notes): zero wrong answers accepted on any route; on-device
+  > on the iPhone, a median of 0.65 s per note.
+  >
+  > Try the live console (one-click demo): https://fieldnote-c28dc.web.app
+  > Code (Apache-2.0): https://github.com/anshsahny/Fieldnote
+  >
+  > The furnace display and nameplate in the video are props, and the fault was simulated for the demo.
+  > All customers and jobs are fictional.
+  >
+  > 0:00 Zero bars in the basement
+  > 0:30 Photo triage with Gemini Nano in Chrome
+  > 0:45 Offline diagnosis on the iPhone
+  > 1:50 Fix packs and the hybrid ledger
+  > 2:39 How it works and the results
+  >
+  > Built with Firebase AI Logic, Remote Config, App Check, Firestore, Authentication and Hosting.
+  >
+  > #BuildHybridAI #Firebase #OnDeviceAI
+  (Chapter times are the script's; set them from the final cut.)
 
 ## Rules this video is built to meet
 

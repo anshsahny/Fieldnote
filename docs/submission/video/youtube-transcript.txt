@@ -1,0 +1,19 @@
+Furnaces live in basements, where phones lose signal, and cloud AI stops working.
+This is Fieldnote: HVAC diagnosis with zero bars.
+The U.S. needs about forty thousand new HVAC technicians a year, and for a newer tech, the answer is buried in a hundred-page manual that won't load downstairs.
+Fieldnote's idea: the cloud teaches, the device does. Gemini turns manuals into fix packs, and AI on the phone and in the browser does the work, all through Firebase AI Logic.
+Before the truck rolls, the customer texts a photo of the display. Gemini Nano, built into Chrome, reads it right on the laptop, so the photo never leaves, and Fieldnote checks the code against the fix pack.
+In the basement: no signal.
+The tech scans the nameplate, enters the code, and the right fix pack is already on the phone.
+Instead of tapping through menus with gloves on, they just type what they see.
+Apple's on-device Foundation Model, called through Firebase AI Logic, matches the note to one of the manual's answers: in under a second, offline, at no cost.
+It never invents a step. Code checks every answer, and if a note sounds unsure, the app asks instead of guessing.
+And safety isn't left to AI. Smell gas, and the job stops, in code, before any model runs.
+The culprit: a bird's nest in the exhaust pipe. Every note was understood on the phone.
+Still offline, the phone drafts the customer report itself.
+Back upstairs, the job syncs, and Gemini in the cloud rewrites the report automatically, ready to send.
+Fix packs come from the office. Gemini in the cloud reads the manufacturer's PDF and turns each fault code into a decision tree, validated in code and reviewed by a person.
+The dispatcher sees every step from the basement, and the ledger shows where each AI call ran.
+Every route lives in Remote Config, and it's one Firebase AI Logic API, on iPhone and in Chrome.
+Measured on 24 scenarios: zero wrong answers on any route, and every safety stop came from code.
+Fieldnote. The cloud teaches. The device does.
