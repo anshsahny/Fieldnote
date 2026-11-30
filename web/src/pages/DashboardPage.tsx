@@ -28,7 +28,8 @@ export function DashboardPage() {
   const diagnosisTotal = diagnosis ? diagnosis.onDevice + diagnosis.cloud : 0;
   // Product features only (the /status connectivity check isn't one), in the order of the story.
   const features = useMemo(() => {
-    const order = ['diagnosis', 'triage', 'nameplate', 'report', 'compile'];
+    // nameplate_ocr is Apple Vision on the iPhone: counted like the ledger counts it.
+    const order = ['diagnosis', 'triage', 'nameplate_ocr', 'nameplate', 'report', 'compile'];
     return summary.byFeature
       .filter((f) => order.includes(f.feature) && f.onDevice + f.cloud > 0)
       .sort((a, b) => order.indexOf(a.feature) - order.indexOf(b.feature));
