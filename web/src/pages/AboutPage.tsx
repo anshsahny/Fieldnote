@@ -53,7 +53,7 @@ export function AboutPage() {
             </span>
             <h2>On-device first</h2>
             <p className="muted">
-              Apple's Foundation Model on iPhone and Gemini Nano in Chrome, through Firebase AI Logic hybrid inference. Works with no
+              Apple's Foundation Model on iPhone and Gemini Nano 4 in Chrome, through Firebase AI Logic hybrid inference. Works with no
               signal, answers in about a second, costs nothing, and the data stays on the device.
             </p>
           </div>
@@ -152,7 +152,8 @@ export function AboutPage() {
         <p className="subtle" style={{ fontSize: 'var(--t-sm)', padding: '12px 20px 16px', margin: 0 }}>
           Same notes, prompt and code checks on every route, scored by the app's own rules. When a note is hedged or the model isn't
           sure, the app asks the technician instead of guessing; safety stops are raised by code with no model call. On-device calls
-          cost $0. Runs from {latestDate}; raw results and how to rerun them are in the repository's eval/ folder.
+          cost $0. Models: Apple's Foundation Model (iPhone on-device), Gemini Nano 4 (Chrome on-device), Gemini 3.5 Flash-Lite
+          (cloud). Runs from {latestDate}; raw results and how to rerun them are in the repository's eval/ folder.
         </p>
       </Card>
 

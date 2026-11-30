@@ -39,3 +39,13 @@ perfect, so tuning targeted the on-device model, then every route was re-run.
   cloud's second look on prefer-on-device, then the tech taps. The filmed flow avoids the word.
 - **Still asks:** c04 "inducer hums and won't spin up" makes the iPhone's model say "unclear"; the app
   asks the tech (one tap), a safe miss, left as is.
+
+## Nov 30 · Chrome on Gemini Nano 4
+
+The hackathon's Web (Chrome) option names Gemini Nano 4. The earlier Chrome on-device runs (Nov 25, Nov 27)
+used Chrome's Nano v3 model (`nano_v3_gpu_component` 2025.8.8). With `chrome://flags/#gemma4-for-built-in-ai`
+enabled, Chrome 158 downloaded `gemma4_component` 2026.11.3.1140, and the same 64 notes ran with no code or prompt
+change: 55/56 clear notes right, 0 wrong answers accepted, hedged notes asked 4/4, safety stops 4/4, median 1.58 s
+(Nano v3: 56/56, 3.4 s). The one miss (c05 turn 3, "venting or intake restricted") came back at 0.70 confidence and
+asked the technician: safe by design, so the threshold stays at 0.8.
+

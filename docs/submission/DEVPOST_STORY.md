@@ -6,14 +6,14 @@ Furnaces live in basements and mechanical rooms, exactly where phones lose signa
 ## What it does
 **For the technician (iPhone, offline-first).** Scan the nameplate (Apple Vision OCR) to pick the right fix pack, enter the code on the furnace display, and follow the steps. Instead of hunting for buttons with gloves on, the tech types what they see in plain words, like *"switch clicks normally, drain tubes are clear"*. **Apple's on-device Foundation Model, through Firebase AI Logic,** matches the note to one of the step's answers in about 0.7 seconds, for $0, with zero bars. Every answer shows what was read and where it ran (`On-device · 0.7 s · $0`), with one-tap undo. Typing *"wait, I smell gas"* stops the job with a full-screen safety stop, raised by code before any model runs. Still offline, the phone drafts the customer report itself; when signal returns, the session syncs and Gemini in the cloud rewrites the report, ready to send.
 
-**For the dispatcher (Chrome).** Before the truck rolls, **Gemini Nano, built into Chrome, reads the customer's photo of the furnace display** (text + image input), checks the code against the fix pack, and lists the parts to bring, so a photo of someone's home never leaves the browser. Manuals become fix packs here too: **Gemini in the cloud** compiles a manufacturer's troubleshooting pages into a validated decision tree (fault codes, causes, checks, safety stops, page references) that a person reviews and publishes to every tech's phone. The **Hybrid Ledger** shows where every AI call ran, how fast, and what it would have cost in the cloud.
+**For the dispatcher (Chrome).** Before the truck rolls, **Gemini Nano 4, built into Chrome, reads the customer's photo of the furnace display** (text + image input), checks the code against the fix pack, and lists the parts to bring, so a photo of someone's home never leaves the browser. Manuals become fix packs here too: **Gemini in the cloud** compiles a manufacturer's troubleshooting pages into a validated decision tree (fault codes, causes, checks, safety stops, page references) that a person reviews and publishes to every tech's phone. The **Hybrid Ledger** shows where every AI call ran, how fast, and what it would have cost in the cloud.
 
 ## How I built it
 The rule is **the cloud teaches, the device does.** A big cloud model reads the manual once and compiles a compact decision tree. A small on-device model then only has to map plain words to one of a few allowed answers, which small models do well, and code checks every answer.
 
 **Where each feature runs (Firebase AI Logic hybrid inference):**
 - **Diagnosis notes, iPhone:** on-device first. `HybridModelProvider.hybridModel(primary: SystemLanguageModel, secondary: Gemini)`. Works offline, ~0.7 s, $0.
-- **Photo triage, Chrome:** on-device first. `getGenerativeModel` with `mode: 'prefer_on_device'` and image input for Gemini Nano. Customers' photos stay in the browser.
+- **Photo triage, Chrome:** on-device first. `getGenerativeModel` with `mode: 'prefer_on_device'` and image input for Gemini Nano 4. Customers' photos stay in the browser.
 - **Nameplate, iPhone:** Apple Vision OCR, then the on-device model. Serial numbers are never sent.
 - **Customer report, iPhone:** cloud first for better long-form writing; drafted on-device when offline and upgraded on reconnect.
 - **Manual PDF → fix pack, Chrome:** cloud only. PDF input needs the big model, and it's done once per manual.
@@ -36,11 +36,11 @@ Built with **Claude Code** and the official **Firebase Agent Skills** (AI Logic,
 
 - **iPhone · on-device (Apple Foundation Model):** 54/56 clear notes right, **0 wrong answers accepted**, median **0.65 s**, $0
 - **iPhone · cloud (Gemini 3.5 Flash-Lite):** 56/56, **0 wrong**, median 0.93 s
-- **Chrome · on-device (Gemini Nano):** 56/56, **0 wrong**, median 3.4 s, $0
+- **Chrome · on-device (Gemini Nano 4):** 55/56 (the miss asked the tech), **0 wrong**, median 1.58 s, $0
 - **Chrome · cloud (Gemini 3.5 Flash-Lite):** 56/56, **0 wrong**, median 1.2 s
 - **Every route:** unsure notes asked the tech 4/4; safety stops 4/4, raised by code with no model call
 
-The two iPhone misses are safe ones: one note asked the tech, and one tripped Apple's on-device safety filter (the app now retries on the device, then asks the cloud when online). The diagnosis in the demo video ran in airplane mode, and every note was understood on the iPhone.
+Every miss is a safe one. On the iPhone, one note asked the tech and one tripped Apple's on-device safety filter (the app now retries on the device, then asks the cloud when online); in Chrome, Gemini Nano 4's one miss also asked the tech. Gemini Nano 4 answered in half the time of the earlier Nano v3 run (1.58 s vs 3.4 s median). The diagnosis in the demo video ran in airplane mode, and every note was understood on the iPhone.
 
 ## Challenges I ran into
 - **The hybrid API moved under me.** firebase-ios-sdk 13.0 removed the on-device hybrid path, so the iOS app pins 12.19.3, the last release with it.

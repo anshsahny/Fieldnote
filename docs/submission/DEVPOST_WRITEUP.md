@@ -27,7 +27,7 @@ the phone.
 **For the dispatcher (Chrome).** Upload a manufacturer's manual: **Gemini in the cloud** compiles the
 troubleshooting pages into a validated **fix pack** (fault codes, causes, step-by-step checks, safety
 stops, manual page references), which a person reviews and publishes to every tech's phone. Before
-dispatch, **Chrome's on-device Gemini Nano with image input** reads the customer's photo of the furnace
+dispatch, **Chrome's on-device Gemini Nano 4 with image input** reads the customer's photo of the furnace
 display, verifies the code against the fix pack, and lists the parts to bring, so the photo of
 someone's home never leaves the browser. A **Hybrid Ledger** shows where every AI call ran, how fast,
 and what it would have cost in the cloud.
@@ -42,7 +42,7 @@ allowed answers, which small models do well, and code checks every answer.
 | Diagnosis notes | iOS | `HybridModel(primary: SystemLanguageModel, secondary: Gemini)` | Offline, ~0.7 s, $0 |
 | Customer report | iOS | `HybridModel(primary: Gemini, secondary: SystemLanguageModel)` | Better long-form in the cloud; on-device draft offline, upgraded on reconnect |
 | Nameplate disambiguation | iOS | On-device first | Tiny prompt; serial numbers are never sent |
-| Photo pre-triage (text + image) | Web | `PREFER_ON_DEVICE` (Gemini Nano) | Customers' photos stay in the browser |
+| Photo pre-triage (text + image) | Web | `PREFER_ON_DEVICE` (Gemini Nano 4) | Customers' photos stay in the browser |
 | Manual PDF → fix pack | Web | `ONLY_IN_CLOUD` | PDF input is cloud-only; done once per model |
 | Safety stops, fault-code lookup, pack validation | Both | Code | Never delegated to a model |
 
@@ -70,7 +70,7 @@ checks on every route:
 |---|---|---|---|---|---|
 | iPhone · on-device | 54/56 | **0** | 4/4 | 4/4 | 0.65 s |
 | iPhone · cloud | 56/56 | **0** | 4/4 | 4/4 | 0.93 s |
-| Chrome · on-device (Gemini Nano) | 56/56 | **0** | 4/4 | 4/4 | 3.4 s |
+| Chrome · on-device (Gemini Nano 4) | 55/56 | **0** | 4/4 | 4/4 | 1.58 s |
 | Chrome · cloud | 56/56 | **0** | 4/4 | 4/4 | 1.2 s |
 
 Zero wrong answers on every route. The two iPhone misses are safe ones: one note asked the tech, and

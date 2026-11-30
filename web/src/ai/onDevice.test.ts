@@ -1,5 +1,36 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { prewarmOnDevice } from './onDevice';
+import { downloadOnDeviceModel, prewarmOnDevice } from './onDevice';
+
+describe('downloadOnDeviceModel', () => {
+  afterEach(() => {
+    delete (globalThis as { LanguageModel?: unknown }).LanguageModel;
+  });
+
+  it('asks for the hybrid inputs, reports Chrome download progress, and closes the session', async () => {
+    const destroy = vi.fn();
+    const create = vi.fn(async (options: { monitor: (m: EventTarget) => void }) => {
+      const monitor = new EventTarget();
+      options.monitor(monitor);
+      for (const loaded of [0, 0.5, 1]) monitor.dispatchEvent(Object.assign(new Event('downloadprogress'), { loaded }));
+      return { destroy };
+    });
+    (globalThis as { LanguageModel?: unknown }).LanguageModel = { create };
+    const progress: number[] = [];
+    await downloadOnDeviceModel((f) => progress.push(f));
+    expect(create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        expectedInputs: [{ type: 'text', languages: ['en'] }, { type: 'image' }],
+        expectedOutputs: [{ type: 'text', languages: ['en'] }],
+      }),
+    );
+    expect(progress).toEqual([0, 0.5, 1]);
+    expect(destroy).toHaveBeenCalledOnce();
+  });
+
+  it('rejects clearly without the Prompt API', async () => {
+    await expect(downloadOnDeviceModel(() => {})).rejects.toThrow(/built-in AI/);
+  });
+});
 
 describe('prewarmOnDevice', () => {
   afterEach(() => {

@@ -61,7 +61,7 @@ export function SignInPage() {
               <Smartphone size={16} aria-hidden="true" />
             </span>
             <span>
-              <strong>On-device first.</strong> Apple Intelligence on iPhone and Gemini Nano in Chrome: private, instant, $0.
+              <strong>On-device first.</strong> Apple Intelligence on iPhone and Gemini Nano 4 in Chrome: private, instant, $0.
             </span>
           </li>
           <li>

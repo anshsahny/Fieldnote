@@ -64,6 +64,25 @@ export function prewarmOnDevice(image: boolean): () => void {
   };
 }
 
+/**
+ * Starts (or joins) Chrome's download of the on-device model and resolves once it's ready.
+ * Must run from a click: creating a session for a model that still has to download needs a
+ * user gesture, which is why /status offers a button instead of downloading on page load.
+ * `onProgress` gets 0–1 when Chrome reports progress (some versions report rarely).
+ */
+export async function downloadOnDeviceModel(onProgress: (fraction: number) => void): Promise<void> {
+  const lm = (globalThis as { LanguageModel?: { create?: (options: unknown) => Promise<WarmSession> } }).LanguageModel;
+  if (typeof lm?.create !== 'function') throw new Error("This browser doesn't have Chrome's built-in AI.");
+  const session = await lm.create({
+    expectedInputs: [{ type: 'text', languages: ['en'] }, { type: 'image' }],
+    expectedOutputs: [{ type: 'text', languages: ['en'] }],
+    monitor(m: EventTarget) {
+      m.addEventListener('downloadprogress', (e) => onProgress(Math.min(1, Math.max(0, (e as Event & { loaded?: number }).loaded ?? 0))));
+    },
+  });
+  session.destroy?.();
+}
+
 /** Chrome major version, from UA client hints when present. */
 export function chromeVersion(nav: Navigator = navigator): number | undefined {
   const brands = (nav as Navigator & { userAgentData?: { brands?: { brand: string; version: string }[] } }).userAgentData?.brands;

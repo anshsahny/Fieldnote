@@ -22,12 +22,12 @@
   {
     "label": "Chrome · On-device",
     "onDevice": true,
-    "right": "56/56",
+    "right": "55/56",
     "wrong": 0,
     "asked": "4/4",
     "safety": "4/4",
-    "medianMs": 3425,
-    "date": "2026-11-27"
+    "medianMs": 1580,
+    "date": "2026-11-30"
   },
   {
     "label": "Chrome · Cloud",

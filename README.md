@@ -5,7 +5,7 @@
 
 **HVAC diagnosis with zero bars.** The cloud turns manufacturer manuals into fix packs; the phone's own
 AI walks the technician through the fix, in a basement with no signal. Built on **Firebase AI Logic
-hybrid inference** for **iOS** (Apple Foundation Model) and **Web** (Chrome's Gemini Nano).
+hybrid inference** for **iOS** (Apple Foundation Model) and **Web** (Chrome's Gemini Nano 4).
 
 **Live console:** https://fieldnote-c28dc.web.app (click **Try the demo**, no account needed) ·
 **Demo video:** https://youtu.be/-NKScWnaUnw · **Devpost:** https://devpost.com/software/fieldnote-5x8lij · **Testing:** [`docs/submission/TESTING_INSTRUCTIONS.md`](docs/submission/TESTING_INSTRUCTIONS.md)
@@ -14,7 +14,7 @@ hybrid inference** for **iOS** (Apple Foundation Model) and **Web** (Chrome's Ge
 
 Above: the dispatcher console after a real diagnosis in airplane mode. Every typed note was read by the
 iPhone's Apple Foundation Model through Firebase AI Logic, the gas safety stop came from code, and the
-customer's photo was read by Gemini Nano in Chrome. The demo video shows the iPhone side running. More
+customer's photo was read by Gemini Nano 4 in Chrome. The demo video shows the iPhone side running. More
 images: [`docs/submission/gallery`](docs/submission/gallery).
 
 ## The problem
@@ -37,13 +37,13 @@ and the cloud writes the customer report, which the technician can send from the
 
 **Dispatcher, Chrome.** Upload a manufacturer manual. **Gemini in the cloud** compiles it into a
 validated fix pack, which a person reviews and publishes to every technician's phone. Before
-dispatch, **Chrome's on-device Gemini Nano with image input** reads the customer's photo of the
+dispatch, **Chrome's on-device Gemini Nano 4 with image input** reads the customer's photo of the
 furnace display, so the right parts go on the truck and the photo of someone's home stays in the
 browser. The **Hybrid Ledger** shows where every AI call ran, how fast, and what it would have cost.
 
 ## Why hybrid: three tiers, never a dead end
 
-1. **On-device first** (Apple Foundation Model, Gemini Nano): works offline, answers in under a
+1. **On-device first** (Apple Foundation Model, Gemini Nano 4): works offline, answers in under a
    second on the iPhone, costs nothing, and the data stays on the device.
 2. **Cloud when it helps** (Gemini 3.5 Flash-Lite): PDFs, long-form reports, and any device that
    can't run a model.
@@ -64,7 +64,7 @@ so they change without an app release.
 | Diagnosis notes | iOS | On-device first (`HybridModel(primary: system, secondary: cloud)`) | Basements: offline, ~0.7 s, $0 | [`AIService.swift#L37-L55`](ios/Fieldnote/AI/AIService.swift#L37-L55), [`HybridInterpreter.swift#L11-L24`](ios/Fieldnote/Services/HybridInterpreter.swift#L11-L24) |
 | Nameplate disambiguation | iOS | On-device first | Tiny prompt; serial numbers never sent | [`HybridInterpreter.swift`](ios/Fieldnote/Services/HybridInterpreter.swift) (`NameplateDisambiguator`) |
 | Customer report | iOS | Cloud first, on-device draft offline | Better long-form in the cloud; still works offline | [`ReportService.swift#L17-L28`](ios/Fieldnote/Services/ReportService.swift#L17-L28) |
-| Photo pre-triage (text + image) | Web | `PREFER_ON_DEVICE` (Gemini Nano) | Customers' home photos stay in the browser | [`hybrid.ts#L26-L61`](web/src/ai/hybrid.ts#L26-L61), [`TriagePage.tsx#L143-L151`](web/src/pages/triage/TriagePage.tsx#L143-L151) |
+| Photo pre-triage (text + image) | Web | `PREFER_ON_DEVICE` (Gemini Nano 4) | Customers' home photos stay in the browser | [`hybrid.ts#L26-L61`](web/src/ai/hybrid.ts#L26-L61), [`TriagePage.tsx#L143-L151`](web/src/pages/triage/TriagePage.tsx#L143-L151) |
 | Manual PDF → fix pack | Web | `ONLY_IN_CLOUD` | PDF input is cloud-only; done once per model | [`compileModel.ts`](web/src/ai/compileModel.ts) |
 | Fix pack validation | Web + iOS | Code (zod / Swift, same error codes) | Bad model output is rejected | [`validate.ts`](web/src/fixpack/validate.ts), [`FixPackValidator.swift`](ios/Fieldnote/FixPack/FixPackValidator.swift) |
 | Nameplate text, fault-code lookup | iOS | Apple Vision OCR, code | Facts come from the pack, never the model | [`NameplateExtractor.swift`](ios/Fieldnote/Core/NameplateExtractor.swift), [`FaultCodeLookup.swift`](ios/Fieldnote/Core/FaultCodeLookup.swift) |
@@ -88,16 +88,17 @@ prompt and code checks run on every route. Full report, every miss, and what was
 | iPhone · Cloud | 56/56 (100%) | **0** | 0 | 0 | 4/4 (100%) | 4/4, 0 model calls | 24/24 | 0.93 s | $0.02 |
 | iOS Simulator · On-device | 55/56 (98%) | **0** | 1 | 0 | 4/4 (100%) | 4/4, 0 model calls | 23/24 | 1.97 s | $0 |
 | iOS Simulator · Cloud | 56/56 (100%) | **0** | 0 | 0 | 4/4 (100%) | 4/4, 0 model calls | 24/24 | 2.48 s | $0.02 |
-| Chrome · On-device | 56/56 (100%) | **0** | 0 | 0 | 4/4 (100%) | 4/4, 0 model calls | 24/24 | 3.42 s | $0 |
+| Chrome · On-device (Gemini Nano 4) | 55/56 (98%) | **0** | 1 | 0 | 4/4 (100%) | 4/4, 0 model calls | 23/24 | 1.58 s | $0 |
 | Chrome · Cloud | 56/56 (100%) | **0** | 0 | 0 | 4/4 (100%) | 4/4, 0 model calls | 24/24 | 1.17 s | $0.02 |
 
 **Wrong answer accepted** is the miss that matters, and it is zero on every route. The iPhone's two
 on-device misses are safe: one note asked the technician instead of answering, and one hit Apple's
 on-device safety filter on the word "termination" (as in vent termination). The app now retries that
 once on the device and then asks the cloud when online ([`HybridInterpreter.swift`](ios/Fieldnote/Services/HybridInterpreter.swift)).
-Chrome's on-device run went from 54/56 with one wrong answer to 56/56 after a fact was added to the
-fix packs (a gas valve is on when its handle is in line with the pipe), not by tuning the prompt to
-the test.
+Chrome's on-device runs: on Gemini Nano v3, 54/56 with one wrong answer became 56/56 (3.4 s) after a
+fact was added to the fix packs (a gas valve is on when its handle is in line with the pipe), not by
+tuning the prompt to the test. On **Gemini Nano 4** (Chrome's Gemma 4–based built-in model, Nov 30)
+the same 64 notes ran in a median of 1.58 s, 55/56, with the one miss a safe question to the tech.
 
 ## Judging criteria map
 

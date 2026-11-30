@@ -288,6 +288,7 @@ Code: validate `choice ∈ allowed`; if `unclear` or confidence < threshold (Rem
 | Nov 27 | Impact figures from the BLS Occupational Outlook (~40,600 openings a year, 11% growth 2025–35) instead of "110,000 short, 5 retiring for every 2" | The latter had no primary source; judges score a "credible, specific case" |
 | Nov 27 | The P3 note harness (`NoteEval`, p3 note files) was removed; job summary dropped from the routing table | P6 `ScenarioEval` supersedes it; job summary was never a shipped feature (only the /status on-device check uses the prompt) |
 | Nov 30 | Dashboard and ledger show the last 30 days (were 7); the guest callout links to the latest report's job | The demo company's activity is from Nov 21–29; with 7 days the dashboard would read "no AI calls" from about Dec 6, in the middle of judging |
+| Nov 30 | Chrome's on-device model is Gemini Nano 4 (Gemma 4 for Built-in AI flag); /status can start the model download; the web docs and measured table name Nano 4 | The rules' Web (Chrome) option names Gemini Nano 4, and the earlier Chrome runs were on Nano v3. Re-measured on Nano 4: 55/56 clear notes, 0 wrong, median 1.58 s (Nano v3: 56/56, 3.4 s). The app pins no model, so no code change was needed to use it |
 
 ## 11. Progress log
 _(Claude Code appends: date, phase, what's done, test status, open issues.)_

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Cpu, FlaskConical, Image, ShieldCheck, SlidersHorizontal, Type } from 'lucide-react';
+import { Cpu, Download, FlaskConical, Image, ShieldCheck, SlidersHorizontal, Type } from 'lucide-react';
 import { getAI } from 'firebase/ai';
 import { makeModel, runTimed, type RunResult } from '../ai/hybrid';
 import { logInferenceEvent } from '../ai/ledger';
-import { AVAILABILITY_TEXT, browserAvailability, chromeVersion, type Availability } from '../ai/onDevice';
+import { AVAILABILITY_TEXT, browserAvailability, chromeVersion, downloadOnDeviceModel, type Availability } from '../ai/onDevice';
 import { FEATURES } from '../ai/routing';
 import { useAIConfig } from '../ai/useAIConfig';
 import { useProfile } from '../auth/AuthProvider';
@@ -36,12 +36,29 @@ export function StatusPage() {
   const [test, setTest] = useState<{ state: 'idle' | 'running' } | { state: 'done'; result: RunResult } | { state: 'error'; message: string }>({
     state: 'idle',
   });
+  const [download, setDownload] = useState<{ state: 'idle' } | { state: 'running'; progress: number | null } | { state: 'error'; message: string }>({
+    state: 'idle',
+  });
   const version = chromeVersion();
 
-  useEffect(() => {
+  function checkAvailability() {
     void browserAvailability(false).then((v) => setText({ kind: 'done', value: v }));
     void browserAvailability(true).then((v) => setImage({ kind: 'done', value: v }));
-  }, []);
+  }
+
+  useEffect(checkAvailability, []);
+
+  // A click is the user gesture Chrome needs before it downloads the model (Gemini Nano 4 is several GB).
+  async function startDownload() {
+    setDownload({ state: 'running', progress: null });
+    try {
+      await downloadOnDeviceModel((progress) => setDownload({ state: 'running', progress }));
+      setDownload({ state: 'idle' });
+      checkAvailability();
+    } catch (e) {
+      setDownload({ state: 'error', message: e instanceof Error ? e.message : String(e) });
+    }
+  }
 
   async function verifyAppCheck() {
     setAppCheck({ kind: 'checking' });
@@ -80,13 +97,14 @@ export function StatusPage() {
   }
 
   const onDeviceReady = text.kind === 'done' && text.value === 'available';
+  const canDownload = text.kind === 'done' && (text.value === 'downloadable' || text.value === 'downloading');
 
   return (
     <div className="stack">
       <PageHeader
         eyebrow="Hybrid status"
         title="Can this browser run AI on-device?"
-        description="Fieldnote prefers on-device models: Gemini Nano in Chrome, Apple's Foundation Model on iPhone. When a device can't, the same features run on Gemini in the cloud. Nothing breaks either way."
+        description="Fieldnote prefers on-device models: Gemini Nano 4 in Chrome, Apple's Foundation Model on iPhone. When a device can't, the same features run on Gemini in the cloud. Nothing breaks either way."
       />
 
       <div className="grid grid-2">
@@ -110,6 +128,23 @@ export function StatusPage() {
             <dd>{image.kind === 'checking' ? 'Checking…' : <AvailabilityBadge value={image.value} />}</dd>
           </dl>
           <div className="stack-sm" style={{ marginTop: 18 }}>
+            {canDownload && (
+              <>
+                <button type="button" onClick={() => void startDownload()} disabled={download.state === 'running'}>
+                  {download.state === 'running' ? <span className="spinner" aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}
+                  {download.state === 'running'
+                    ? `Downloading the on-device model${download.progress !== null && download.progress > 0 ? ` · ${Math.round(download.progress * 100)}%` : '…'}`
+                    : 'Download the on-device model'}
+                </button>
+                <p className="subtle" role="status" style={{ fontSize: 'var(--t-sm)', margin: 0 }}>
+                  {download.state === 'running'
+                    ? 'Chrome is downloading the model (several GB). Keep this tab open; chrome://on-device-internals shows the progress.'
+                    : download.state === 'error'
+                      ? `Chrome didn't start the download: ${download.message} Check free disk space on chrome://on-device-internals.`
+                      : 'Chrome downloads the model once; after that it works offline.'}
+                </p>
+              </>
+            )}
             <button type="button" className="secondary" onClick={() => void runTest()} disabled={test.state === 'running' || !onDeviceReady}>
               {test.state === 'running' ? <span className="spinner" aria-hidden="true" /> : <FlaskConical size={16} aria-hidden="true" />}
               Test the on-device model
@@ -135,12 +170,15 @@ export function StatusPage() {
           <ol className="stack-sm" style={{ margin: 0, paddingLeft: 20 }}>
             <li>Use desktop Chrome 148 or newer on Windows, macOS or Linux. Chrome lists the disk and hardware it needs on its on-device internals page.</li>
             <li>
-              Open <code>chrome://flags/#prompt-api-for-gemini-nano-multimodal-input</code>, set it to <strong>Enabled</strong>, and
-              relaunch Chrome.
+              Open <code>chrome://flags/#prompt-api-for-gemini-nano-multimodal-input</code> and set it to <strong>Enabled</strong>.
             </li>
             <li>
-              Open <code>chrome://on-device-internals</code> and check the model status. The first use downloads Gemini Nano; this page
-              shows "Downloading" until it's ready.
+              For Gemini Nano 4, also set <code>chrome://flags/#gemma4-for-built-in-ai</code> to <strong>Enabled</strong>, then relaunch
+              Chrome. Chrome needs about 20 GB of free disk space to download it.
+            </li>
+            <li>
+              Back on this page, click <strong>Download the on-device model</strong>. <code>chrome://on-device-internals</code> (Broker
+              State) shows the progress.
             </li>
             <li>Come back here. Text + image should say "Ready on this device", and photo triage will run without sending the photo anywhere.</li>
           </ol>
