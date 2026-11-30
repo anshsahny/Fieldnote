@@ -25,5 +25,5 @@
 
 ## Final
 - [x] Submitted on Devpost (screenshot saved)
-- [ ] Git tag `v1.0-submission`
+- [x] Git tag `v1.0-submission`
 - [ ] Reminder set for Dec 9 to recheck the hosted URL
