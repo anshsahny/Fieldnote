@@ -18,7 +18,7 @@ demo company with read access and can run photo triage. Nothing you do can delet
 **To run on-device in Chrome:** desktop Chrome 148+; enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`,
 relaunch; check `chrome://on-device-internals`. The first run downloads the model.
 
-**iOS app:** shown in the demo video on a real iPhone. To run it: clone the repo, follow README → iOS (Xcode 26+, free Apple ID
+**iOS app:** shown in the [demo video](https://youtu.be/-NKScWnaUnw) on a real iPhone. To run it: clone the repo, follow README → iOS (Xcode 26+, free Apple ID
 signing, Apple Intelligence enabled). The Simulator works for UI; on-device AI in the Simulator needs your Mac's Apple
 Intelligence on, with matching macOS and Simulator versions.
 

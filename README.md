@@ -8,7 +8,7 @@ AI walks the technician through the fix, in a basement with no signal. Built on 
 hybrid inference** for **iOS** (Apple Foundation Model) and **Web** (Chrome's Gemini Nano).
 
 **Live console:** https://fieldnote-c28dc.web.app (click **Try the demo**, no account needed) ·
-**Demo video:** _link added at submission_ · **Testing:** [`docs/submission/TESTING_INSTRUCTIONS.md`](docs/submission/TESTING_INSTRUCTIONS.md)
+**Demo video:** https://youtu.be/-NKScWnaUnw · **Devpost:** https://devpost.com/software/fieldnote-5x8lij · **Testing:** [`docs/submission/TESTING_INSTRUCTIONS.md`](docs/submission/TESTING_INSTRUCTIONS.md)
 
 ![A real airplane-mode diagnosis as the dispatcher sees it: every note understood on the iPhone, a safety stop raised in code, and the customer's photo read by Gemini Nano in Chrome](docs/submission/gallery/04-console-job.png)
 

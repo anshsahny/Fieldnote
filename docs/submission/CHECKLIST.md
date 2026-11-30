@@ -7,7 +7,7 @@
 - [x] Apache-2.0 LICENSE, visible in GitHub About
 - [x] Devpost text: how AI Logic is used, features, value proposition
 - [ ] Platforms selected: iOS + Web (confirm on the Devpost form)
-- [ ] YouTube video public, < 3:00, English captions, shows iPhone + Chrome running (uploaded; confirm it plays signed out with captions)
+- [x] YouTube video public, < 3:00, English captions, shows iPhone + Chrome running (https://youtu.be/-NKScWnaUnw: public, embeddable, 2:59, YouTube's English auto-captions)
 - [x] Testing access: hosted URL + demo login, free through Dec 16
 - [x] "Built during submission period, no pre-existing code" stated
 - [x] No secrets, production keys, or real PII anywhere
@@ -24,6 +24,6 @@
 - [x] Gallery: 13 images (5 console screenshots, 8 cards incl. routing and tiers); no iOS screenshots, the video shows the iPhone
 
 ## Final
-- [x] Submitted on Devpost (screenshot saved)
+- [x] Submitted on Devpost: https://devpost.com/software/fieldnote-5x8lij
 - [x] Git tag `v1.0-submission`
-- [ ] Reminder set for Dec 9 to recheck the hosted URL
+- [x] Reminder set for Dec 9 to recheck the hosted URL (scheduled task `fieldnote-judging-health-check`, daily Dec 9–16, read-only, alerts on failure)
