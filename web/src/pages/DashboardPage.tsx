@@ -11,17 +11,20 @@ import { Callout, Card, CodeChip, EmptyState, PageHeader, SkeletonRows, Stat, So
 import { dollars, percent, relativeTime, seconds, whenLabel } from '../ui/format';
 import { equipmentLabel, isOnTodaysBoard, PriorityBadge, ReportBadge, reportFor, StatusBadge } from './jobs/jobUi';
 
+const LEDGER_DAYS = 30;
+
 export function DashboardPage() {
   const profile = useProfile();
   const orgId = profile?.orgId;
   const jobs = useJobs(orgId);
   const reports = useReports(orgId);
-  const ledger = useLedger(orgId, 7);
+  // 30 days, not 7: the demo company's activity has to stay on screen through judging.
+  const ledger = useLedger(orgId, LEDGER_DAYS);
   const config = useAIConfig();
   const now = new Date();
 
   const board = useMemo(() => jobs.data.filter((j) => isOnTodaysBoard(j)), [jobs.data]);
-  const summary = useMemo(() => summarize(ledger.data, config.pricing, 7), [ledger.data, config.pricing]);
+  const summary = useMemo(() => summarize(ledger.data, config.pricing, LEDGER_DAYS), [ledger.data, config.pricing]);
   // Field diagnosis is the on-device-first feature (manual compile is cloud-only by design), so the
   // headline is how many technician notes were understood on the phone; the ledger has every call.
   const diagnosis = summary.byFeature.find((f) => f.feature === 'diagnosis');
@@ -57,7 +60,7 @@ export function DashboardPage() {
       {profile?.role === 'guest' && (
         <Callout tone="cloud" icon={Sparkles} title="You're exploring the demo company">
           Everything here is fictional. The jobs, sessions and reports were made by a real iPhone running Fieldnote, much of it in
-          airplane mode. Try <Link to="/triage">photo triage</Link>, open a <Link to="/jobs">job</Link> to see which model answered each
+          airplane mode. Try <Link to="/triage">photo triage</Link>, open a <Link to={reports.data[0] ? `/jobs/${reports.data[0].jobId}` : '/jobs'}>job</Link> to see which model answered each
           step, or check the <Link to="/ledger">hybrid ledger</Link>.
         </Callout>
       )}
@@ -80,7 +83,7 @@ export function DashboardPage() {
           hint={drafts ? `${drafts} drafted offline, waiting for signal` : 'All written in the cloud'}
         />
         <Stat
-          label="Diagnosis on-device (7 days)"
+          label="Notes on-device (30 days)"
           icon={Smartphone}
           tone="ondevice"
           loading={ledger.loading}
@@ -88,11 +91,11 @@ export function DashboardPage() {
           hint={
             diagnosisTotal
               ? `${diagnosis!.onDevice} of ${diagnosisTotal} tech notes · median ${seconds(diagnosis!.medianOnDeviceMs) || '–'}`
-              : 'No technician notes yet this week'
+              : 'No technician notes in the last 30 days'
           }
         />
         <Stat
-          label="Kept on-device (7 days)"
+          label="Kept on-device (30 days)"
           icon={Lock}
           tone="ondevice"
           loading={ledger.loading}
@@ -158,7 +161,7 @@ export function DashboardPage() {
         <div className="stack">
           <Card
             title="Where the AI ran"
-            hint="Last 7 days"
+            hint="Last 30 days"
             labelledBy="mix-title"
             footer={
               <>
@@ -175,7 +178,7 @@ export function DashboardPage() {
             {ledger.loading ? (
               <SkeletonRows rows={2} />
             ) : features.length === 0 ? (
-              <p className="muted">No AI calls yet this week.</p>
+              <p className="muted">No AI calls in the last 30 days.</p>
             ) : (
               <FeatureShares data={features} />
             )}

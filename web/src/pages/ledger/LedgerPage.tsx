@@ -16,7 +16,7 @@ type Platform = 'all' | 'ios' | 'web';
 export function LedgerPage() {
   const profile = useProfile();
   const config = useAIConfig();
-  const [range, setRange] = useState<Range>('7');
+  const [range, setRange] = useState<Range>('30');
   const [platform, setPlatform] = useState<Platform>('all');
   const days = Number(range);
   const ledger = useLedger(profile?.orgId, days);

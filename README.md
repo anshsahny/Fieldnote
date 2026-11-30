@@ -10,9 +10,12 @@ hybrid inference** for **iOS** (Apple Foundation Model) and **Web** (Chrome's Ge
 **Live console:** https://fieldnote-c28dc.web.app (click **Try the demo**, no account needed) ·
 **Demo video:** _link added at submission_ · **Testing:** [`docs/submission/TESTING_INSTRUCTIONS.md`](docs/submission/TESTING_INSTRUCTIONS.md)
 
-| Dispatcher console (web) | Technician app (iPhone) |
-|---|---|
-| ![Dashboard](docs/submission/screenshots/web-1-dashboard.png) | Diagnosis runs on the iPhone's Apple Foundation Model through Firebase AI Logic. Notes are read on-device, safety stops are enforced in code, and the job syncs when signal returns. iPhone screenshots: [`docs/submission/screenshots`](docs/submission/screenshots). |
+![A real airplane-mode diagnosis as the dispatcher sees it: every note understood on the iPhone, a safety stop raised in code, and the customer's photo read by Gemini Nano in Chrome](docs/submission/gallery/04-console-job.png)
+
+Above: the dispatcher console after a real diagnosis in airplane mode. Every typed note was read by the
+iPhone's Apple Foundation Model through Firebase AI Logic, the gas safety stop came from code, and the
+customer's photo was read by Gemini Nano in Chrome. The demo video shows the iPhone side running. More
+images: [`docs/submission/gallery`](docs/submission/gallery).
 
 ## The problem
 

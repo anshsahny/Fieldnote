@@ -287,6 +287,7 @@ Code: validate `choice ∈ allowed`; if `unclear` or confidence < threshold (Rem
 | Nov 27 | Dashboard headline = diagnosis notes on-device (all-calls share stays in the ledger); How it works shows the measured eval table, generated from `eval/results` | Manual compile is cloud-only by design, so the all-calls share (42%) understated the on-device-first feature (92% of tech notes) |
 | Nov 27 | Impact figures from the BLS Occupational Outlook (~40,600 openings a year, 11% growth 2025–35) instead of "110,000 short, 5 retiring for every 2" | The latter had no primary source; judges score a "credible, specific case" |
 | Nov 27 | The P3 note harness (`NoteEval`, p3 note files) was removed; job summary dropped from the routing table | P6 `ScenarioEval` supersedes it; job summary was never a shipped feature (only the /status on-device check uses the prompt) |
+| Nov 30 | Dashboard and ledger show the last 30 days (were 7); the guest callout links to the latest report's job | The demo company's activity is from Nov 21–29; with 7 days the dashboard would read "no AI calls" from about Dec 6, in the middle of judging |
 
 ## 11. Progress log
 _(Claude Code appends: date, phase, what's done, test status, open issues.)_
@@ -340,3 +341,8 @@ _(Claude Code appends: date, phase, what's done, test status, open issues.)_
 - Tests: iOS 100/100, web 212/212, rules 25/25.
 - Open: filming (Sat Nov 28) after `seed --reset`; iOS screenshots during the rehearsal; free provisioning valid to Dec 4.
 
+**Nov 28–30 · P8 Video, docs, Devpost + P9 submit: done**
+- Done: demo video filmed on a real iPhone in airplane mode and in Chrome (under 3:00, uploaded to YouTube); Devpost story, technology answer, testing notes and a 3:2 gallery of 13 images rendered from the live console and the video cards (`docs/submission/gallery`, `web/scripts/render-gallery.mjs`); submitted on Devpost. Fixes found while filming: compile form fields shrink to their column, the dashboard counts the nameplate scan like the ledger, and the dashboard and ledger show 30 days so the demo data stays visible through judging.
+- Final QA: CI green; no secrets in the repo or its history (only placeholders in `.example` files); live Remote Config equals `remoteconfig.template.json` (on-device-first routes, threshold 0.8, prompt v4); hosted smoke 3/3 against https://fieldnote-c28dc.web.app; Apache-2.0 detected by GitHub.
+- Tests: web 214/214, smoke 3/3 (local and hosted), iOS 100/100, rules 25/25.
+- Open: no iPhone screenshots in the gallery (the video covers the iOS app); keep `main` stable through judging (Dec 10–16) and recheck the hosted URL on Dec 9.
